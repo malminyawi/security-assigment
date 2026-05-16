@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; 
+           connect-src 'self' http://localhost:5000; 
+           style-src 'self' https://fonts.googleapis.com; 
+           font-src https://fonts.gstatic.com; 
+           script-src 'self';">
+  <title>SecureApp</title>
+  <link rel="stylesheet" href="style.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- Background decoration -->
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+
+  <!-- ─── Navigation Bar ─── -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-brand">
+      <span class="dot" aria-hidden="true"></span>
+      SecureApp
+    </div>
+    <div class="nav-links" id="nav-links">
+      <button class="nav-link" id="nav-login" data-page="login">Login</button>
+      <button class="nav-link" id="nav-register" data-page="register">Register</button>
+      <button class="nav-link" id="nav-home" data-page="home" hidden>Home</button>
+      <button class="nav-link logout" id="nav-logout" hidden>Logout</button>
+    </div>
+  </nav>
+
+  <!-- ─── Main Content ─── -->
+  <main id="main-content">
+
+    <!-- Register Page -->
+    <section class="page" id="page-register" aria-labelledby="register-title" role="main">
+      <div class="card">
+        <h1 class="card-title" id="register-title">Create account</h1>
+        <p class="card-subtitle">Join SecureApp — it's free.</p>
+
+        <div class="msg error" id="reg-error" role="alert" aria-live="assertive"></div>
+        <div class="msg success" id="reg-success" role="status" aria-live="polite"></div>
+
+        <div class="form-group">
+          <label for="reg-username">Username</label>
+          <input type="text" id="reg-username" name="username" placeholder="e.g. john_doe" maxlength="32"
+            autocomplete="username" aria-required="true" />
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email address</label>
+          <input type="email" id="reg-email" name="email" placeholder="you@example.com" maxlength="100"
+            autocomplete="email" aria-required="true" />
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" name="password" placeholder="Minimum 8 characters" maxlength="128"
+            autocomplete="new-password" aria-required="true" aria-describedby="strength-label" />
+          <div class="strength-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Password strength">
+            <div class="strength-fill" id="strength-fill"></div>
+          </div>
+          <div class="strength-label" id="strength-label">—</div>
+        </div>
+
+        <button class="btn btn-primary" id="btn-register" type="button">
+          Create Account
+        </button>
+
+        <p class="switch-link">
+          Already have an account?
+          <button type="button" data-page="login">Sign in</button>
+        </p>
+      </div>
+    </section>
+
+    <!-- Login Page -->
+    <section class="page" id="page-login" aria-labelledby="login-title" role="main">
+      <div class="card">
+        <h1 class="card-title" id="login-title">Welcome back</h1>
+        <p class="card-subtitle">Sign in to continue.</p>
+
+        <div class="msg error" id="login-error" role="alert" aria-live="assertive"></div>
+
+        <div class="form-group">
+          <label for="login-identifier">Username or Email</label>
+          <input type="text" id="login-identifier" name="identifier" placeholder="Username or email" maxlength="100"
+            autocomplete="username" aria-required="true" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="password" placeholder="Your password" maxlength="128"
+            autocomplete="current-password" aria-required="true" />
+        </div>
+
+        <button class="btn btn-primary" id="btn-login" type="button">
+          Sign In
+        </button>
+
+        <p class="switch-link">
+          Don't have an account?
+          <button type="button" data-page="register">Register</button>
+        </p>
+      </div>
+    </section>
+
+    <!-- Home / Dashboard Page -->
+    <section class="page" id="page-home" aria-labelledby="home-title" role="main">
+      <div class="welcome-header">
+        <div class="welcome-tag">🔒 Authenticated</div>
+        <h1 class="welcome-title" id="home-title">
+          Welcome back,<br>
+          <span class="username" id="home-username">User</span>
+        </h1>
+      </div>
+
+      <div class="stats-grid" role="region" aria-label="Account statistics">
+        <div class="stat-card">
+          <div class="stat-icon" aria-hidden="true">🛡️</div>
+          <div class="stat-label">Security</div>
+          <div class="stat-value success-text">Active</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" aria-hidden="true">📅</div>
+          <div class="stat-label">Session</div>
+          <div class="stat-value mono" id="session-time">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" aria-hidden="true">📧</div>
+          <div class="stat-label">Email</div>
+          <div class="stat-value mono small" id="home-email">—</div>
+        </div>
+      </div>
+
+      <div class="activity-section" role="region" aria-label="Recent activity">
+        <div class="section-title">Recent Activity</div>
+        <ul class="activity-list" id="activity-list" aria-label="Activity log"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
